@@ -1,0 +1,130 @@
+"""
+World - The game map
+====================
+Manages the tile grid, buildings, and walkable areas.
+"""
+
+from config.settings import *
+from pygame import Rect
+
+
+class World:
+    """
+    The game world map.
+
+    The map is a 2D grid of tiles:
+    0 = Grass (walkable)
+    1 = Wall (not walkable)
+    2 = Road (walkable)
+    3 = Building marker (special)
+    """
+
+    def __init__(self):
+        # Create the map grid
+        self.grid = self._create_map()
+
+        # Track buildings (added in Phase 2)
+        self.buildings = []
+
+    def _create_map(self):
+        """
+        Create the initial map layout.
+
+        Returns a 2D list representing the map.
+        """
+        # Create empty grid (all grass)
+        grid = [[0 for x in range(GRID_WIDTH)] for y in range(GRID_HEIGHT)]
+
+        # Add border walls
+        for x in range(GRID_WIDTH):
+            grid[0][x] = 1              # Top wall
+            grid[GRID_HEIGHT - 1][x] = 1  # Bottom wall
+
+        for y in range(GRID_HEIGHT):
+            grid[y][0] = 1              # Left wall
+            grid[y][GRID_WIDTH - 1] = 1   # Right wall
+
+        # Add a road (horizontal, middle of screen)
+        road_y = GRID_HEIGHT // 2
+        for x in range(1, GRID_WIDTH - 1):
+            grid[road_y][x] = 2
+
+        # Add some decorative walls/obstacles
+        # Example: Small house outline
+        for x in range(5, 9):
+            grid[5][x] = 1
+            grid[8][x] = 1
+        grid[5][5] = 1
+        grid[5][8] = 1
+        grid[6][5] = 1
+        grid[6][8] = 1
+        grid[7][5] = 1
+        grid[7][8] = 1
+        grid[8][5] = 1
+        grid[8][8] = 1
+
+        return grid
+
+    def is_walkable(self, tile_x, tile_y):
+        """
+        Check if a tile position is walkable.
+
+        Args:
+            tile_x: Tile X coordinate
+            tile_y: Tile Y coordinate
+
+        Returns:
+            True if walkable, False otherwise
+        """
+        # Check bounds
+        if tile_x < 0 or tile_x >= GRID_WIDTH:
+            return False
+        if tile_y < 0 or tile_y >= GRID_HEIGHT:
+            return False
+
+        # Check tile type
+        tile = self.grid[tile_y][tile_x]
+
+        # 0 = grass (walkable), 2 = road (walkable)
+        # 1 = wall (not walkable)
+        return tile in [0, 2]
+
+    def get_tile_color(self, tile_type):
+        """Get color for a tile type"""
+        if tile_type == 0:
+            return COLOR_GRASS
+        elif tile_type == 1:
+            return COLOR_WALL
+        elif tile_type == 2:
+            return COLOR_ROAD
+        else:
+            return COLOR_BLACK
+
+    def draw(self, screen):
+        """
+        Draw the world map.
+
+        Args:
+            screen: Pygame Zero screen object
+        """
+        # Draw each tile
+        for y in range(GRID_HEIGHT):
+            for x in range(GRID_WIDTH):
+                tile_type = self.grid[y][x]
+                color = self.get_tile_color(tile_type)
+
+                # Calculate pixel position
+                pixel_x = x * TILE_SIZE
+                pixel_y = y * TILE_SIZE
+
+                # Draw tile
+                screen.draw.filled_rect(
+                    Rect(pixel_x, pixel_y, TILE_SIZE, TILE_SIZE),
+                    color
+                )
+
+                # Draw grid lines (optional, helps see tiles)
+                screen.draw.rect(
+                    Rect(pixel_x, pixel_y, TILE_SIZE, TILE_SIZE),
+                    (0, 0, 0, 50)  # Semi-transparent black
+                )

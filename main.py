@@ -1,0 +1,54 @@
+"""
+Dog Care Adventure - Main Entry Point
+======================================
+⭐ RUN THIS FILE TO START THE GAME! ⭐
+
+Run with: python main.py
+Or press Shift+F10 in IntelliJ/PyCharm
+"""
+
+import pgzrun
+from config.settings import *
+from engine.game import Game
+
+# Set window properties
+WIDTH = SCREEN_WIDTH
+HEIGHT = SCREEN_HEIGHT
+TITLE = "Dog Care Adventure"
+
+# Create game instance
+game = Game()
+
+
+def update():
+    """
+    Update game state.
+
+    Called 60 times per second by Pygame Zero.
+    """
+    game.update(keyboard)
+
+
+def draw():
+    """
+    Draw everything.
+
+    Called 60 times per second by Pygame Zero.
+    """
+    game.draw(screen)
+
+
+def on_key_down(key):
+    """
+    Handle key press events.
+
+    Args:
+        key: The key that was pressed
+    """
+    # P to pause/unpause
+    if key == keys.P:
+        game.paused = not game.paused
+
+
+# Start the game!
+pgzrun.go()
