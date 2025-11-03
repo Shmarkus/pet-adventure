@@ -212,3 +212,4 @@ The game uses:
 - `engine/player.py` - Tile-based movement with cooldown, collision detection
 - `config/settings.py` - Single source of truth for all game parameters
 - `doc/pygame-zero-complete-spec.md` - Complete technical specification with implementation details
+- memorize that keys in pygame zero are Constants, not strings

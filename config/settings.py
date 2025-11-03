@@ -31,9 +31,29 @@ PLAYER_START_Y = 9               # Starting tile Y (center)
 PLAYER_SPEED = TILE_SIZE         # Move one tile at a time
 MOVE_COOLDOWN = 0.2              # Seconds between moves
 
-# Phase 3 settings (not used yet)
+# Phase 3 settings - Game mechanics
 STARTING_MONEY = 50
 STARTING_HUNGER = 100
 STARTING_HAPPINESS = 100
-HUNGER_DECAY = 2.0               # Lose 1 hunger every 2 seconds
-HAPPINESS_DECAY = 3.0            # Lose 1 happiness every 3 seconds
+STARTING_FOOD = 2
+STARTING_TOYS = 1
+
+# Stat decay
+HUNGER_DECAY = 2.0               # Seconds per -1 hunger
+HAPPINESS_DECAY = 3.0            # Seconds per -1 happiness
+
+# Prices
+FOOD_PRICE = 10
+TOY_PRICE = 20
+
+# Effects
+FOOD_RESTORE = 30
+TOY_FUN = 25
+WALK_HAPPINESS = 15
+WALK_HUNGER_COST = 5
+CHORE_PAY = 30
+CHORE_COOLDOWN = 10.0            # Seconds between chores
+
+# Inventory limits
+MAX_FOOD = 10
+MAX_TOYS = 5

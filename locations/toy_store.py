@@ -5,6 +5,7 @@ Toy Store - Buy toys for your dog
 
 from entities.building import Building
 from config.settings import *
+from ui.menu import Menu
 
 
 class ToyStore(Building):
@@ -19,6 +20,21 @@ class ToyStore(Building):
         )
 
     def enter(self, game):
-        """Enter toy store"""
-        print("Toy Store! Press B to buy toy ($20)")
-        # Phase 3: Add buying functionality
+        """Enter toy store - show menu"""
+        menu = Menu("TOY STORE")
+
+        def buy_toy():
+            if game.money >= TOY_PRICE:
+                if game.toy_count < MAX_TOYS:
+                    game.money -= TOY_PRICE
+                    game.toy_count += 1
+                    game.show_message(f"Bought toy for ${TOY_PRICE}!")
+                else:
+                    game.show_message("Inventory full!")
+            else:
+                game.show_message(f"Need ${TOY_PRICE}!")
+
+        menu.add_option(f"Buy toy (${TOY_PRICE})", buy_toy)
+
+        menu.show()
+        game.current_menu = menu

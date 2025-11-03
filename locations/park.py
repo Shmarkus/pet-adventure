@@ -5,6 +5,7 @@ Park - Walk your dog
 
 from entities.building import Building
 from config.settings import *
+from ui.menu import Menu
 
 
 class Park(Building):
@@ -19,6 +20,18 @@ class Park(Building):
         )
 
     def enter(self, game):
-        """Enter park"""
-        print("Beautiful park! Press W to walk dog (free!)")
-        # Phase 3: Add walking functionality
+        """Enter park - show menu"""
+        menu = Menu("PARK")
+
+        def walk_dog():
+            if game.hunger.value >= WALK_HUNGER_COST:
+                game.hunger.change(-WALK_HUNGER_COST)
+                game.happiness.change(WALK_HAPPINESS)
+                game.show_message(f"Nice walk! +{WALK_HAPPINESS} happiness")
+            else:
+                game.show_message("Dog too hungry to walk!")
+
+        menu.add_option("Walk dog (free!)", walk_dog)
+
+        menu.show()
+        game.current_menu = menu
