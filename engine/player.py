@@ -2,9 +2,11 @@
 Player - The character you control
 ===================================
 Handles player movement, position, and collision.
+Now with sprite support!
 """
 
 from config.settings import *
+from pgzero.actor import Actor
 import time
 
 
@@ -13,6 +15,7 @@ class Player:
     The player character.
 
     Moves tile-by-tile on the grid with collision detection.
+    Uses sprites when available, falls back to circles.
     """
 
     def __init__(self, start_tile_x, start_tile_y):
@@ -30,6 +33,19 @@ class Player:
         # Position in pixels (for drawing)
         self.pixel_x = start_tile_x * TILE_SIZE
         self.pixel_y = start_tile_y * TILE_SIZE
+
+        # Try to load sprite
+        try:
+            self.actor = Actor('girl')  # Loads images/girl.png
+            self.has_sprite = True
+            # Center sprite on tile
+            self.actor.x = self.pixel_x + TILE_SIZE // 2
+            self.actor.y = self.pixel_y + TILE_SIZE // 2
+        except:
+            # Fallback if sprite not found
+            self.actor = None
+            self.has_sprite = False
+            print("Warning: images/girl.png not found, using circle fallback")
 
         # Movement cooldown (prevents moving too fast)
         self.last_move_time = 0
@@ -68,6 +84,11 @@ class Player:
             self.pixel_x = new_tile_x * TILE_SIZE
             self.pixel_y = new_tile_y * TILE_SIZE
 
+            # Update sprite position if using sprite
+            if self.has_sprite:
+                self.actor.x = self.pixel_x + TILE_SIZE // 2
+                self.actor.y = self.pixel_y + TILE_SIZE // 2
+
             # Reset cooldown timer
             self.last_move_time = time.time()
             return True
@@ -83,15 +104,17 @@ class Player:
         Args:
             screen: Pygame Zero screen object
         """
-        # For now, draw as a simple colored circle
-        # In Phase 2, we'll add sprite images
+        if self.has_sprite:
+            # Draw sprite
+            self.actor.draw()
+        else:
+            # Fallback: draw as colored circle
+            center_x = self.pixel_x + TILE_SIZE // 2
+            center_y = self.pixel_y + TILE_SIZE // 2
+            radius = TILE_SIZE // 3
 
-        center_x = self.pixel_x + TILE_SIZE // 2
-        center_y = self.pixel_y + TILE_SIZE // 2
-        radius = TILE_SIZE // 3
+            # Draw player as blue circle
+            screen.draw.filled_circle((center_x, center_y), radius, (100, 149, 237))
 
-        # Draw player as blue circle
-        screen.draw.filled_circle((center_x, center_y), radius, (100, 149, 237))
-
-        # Draw outline
-        screen.draw.circle((center_x, center_y), radius, COLOR_BLACK)
+            # Draw outline
+            screen.draw.circle((center_x, center_y), radius, COLOR_BLACK)
