@@ -40,7 +40,7 @@ class Player:
             self.has_sprite = True
             # Center sprite on tile
             self.actor.x = self.pixel_x + TILE_SIZE // 2
-            self.actor.y = self.pixel_y + TILE_SIZE // 2
+            self.actor.y = self.pixel_y + TILE_SIZE // 2 + Y_OFFSET
         except:
             # Fallback if sprite not found
             self.actor = None
@@ -87,7 +87,7 @@ class Player:
             # Update sprite position if using sprite
             if self.has_sprite:
                 self.actor.x = self.pixel_x + TILE_SIZE // 2
-                self.actor.y = self.pixel_y + TILE_SIZE // 2
+                self.actor.y = self.pixel_y + TILE_SIZE // 2 + Y_OFFSET
 
             # Reset cooldown timer
             self.last_move_time = time.time()
@@ -110,7 +110,7 @@ class Player:
         else:
             # Fallback: draw as colored circle
             center_x = self.pixel_x + TILE_SIZE // 2
-            center_y = self.pixel_y + TILE_SIZE // 2
+            center_y = self.pixel_y + TILE_SIZE // 2 + Y_OFFSET
             radius = TILE_SIZE // 3
 
             # Draw player as blue circle

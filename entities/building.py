@@ -73,20 +73,20 @@ class Building:
         """
         # Draw building as a colored square
         screen.draw.filled_rect(
-            Rect(self.pixel_x, self.pixel_y, TILE_SIZE, TILE_SIZE),
+            Rect(self.pixel_x, self.pixel_y + Y_OFFSET, TILE_SIZE, TILE_SIZE),
             self.color
         )
 
         # Draw border
         screen.draw.rect(
-            Rect(self.pixel_x, self.pixel_y, TILE_SIZE, TILE_SIZE),
+            Rect(self.pixel_x, self.pixel_y + Y_OFFSET, TILE_SIZE, TILE_SIZE),
             COLOR_BLACK
         )
 
         # Draw name above building
         screen.draw.text(
             self.name,
-            (self.pixel_x, self.pixel_y - 15),
+            (self.pixel_x, self.pixel_y + Y_OFFSET - 15),
             color=COLOR_WHITE,
             fontsize=14
         )

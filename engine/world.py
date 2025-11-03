@@ -142,7 +142,7 @@ class World:
 
                 # Calculate pixel position
                 pixel_x = x * TILE_SIZE
-                pixel_y = y * TILE_SIZE
+                pixel_y = y * TILE_SIZE + Y_OFFSET
 
                 # Draw tile
                 screen.draw.filled_rect(
@@ -151,10 +151,10 @@ class World:
                 )
 
                 # Draw grid lines (optional, helps see tiles)
-                screen.draw.rect(
-                    Rect(pixel_x, pixel_y, TILE_SIZE, TILE_SIZE),
-                    (0, 0, 0, 50)  # Semi-transparent black
-                )
+                # screen.draw.rect(
+                #     Rect(pixel_x, pixel_y, TILE_SIZE, TILE_SIZE),
+                #     (0, 0, 0, 50)  # Semi-transparent black
+                # )
 
         # Draw buildings
         for building in self.buildings:

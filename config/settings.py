@@ -6,8 +6,13 @@ Game Configuration
 
 # Screen settings
 SCREEN_WIDTH = 800
-SCREEN_HEIGHT = 600
+HUD_HEIGHT = 80                  # Height of HUD at top
+GAME_AREA_HEIGHT = 576           # 18 tiles * 32 pixels
+SCREEN_HEIGHT = HUD_HEIGHT + GAME_AREA_HEIGHT  # 680 total
 TITLE = "Dog Care Adventure"
+
+# Layout offsets
+Y_OFFSET = HUD_HEIGHT            # Offset game area below HUD
 
 # Colors (RGB tuples)
 COLOR_GRASS = (34, 139, 34)      # Green
