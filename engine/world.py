@@ -100,9 +100,36 @@ class World:
         else:
             return COLOR_BLACK
 
+    def add_building(self, building):
+        """
+        Add a building to the world.
+
+        Args:
+            building: A Building object
+        """
+        self.buildings.append(building)
+
+        # Mark tile as non-walkable
+        self.grid[building.tile_y][building.tile_x] = 3  # 3 = building
+
+    def get_building_at_player(self, player):
+        """
+        Check if player is at any building entrance.
+
+        Args:
+            player: The player object
+
+        Returns:
+            Building if at entrance, None otherwise
+        """
+        for building in self.buildings:
+            if building.is_player_at_entrance(player):
+                return building
+        return None
+
     def draw(self, screen):
         """
-        Draw the world map.
+        Draw the world map and buildings.
 
         Args:
             screen: Pygame Zero screen object
@@ -128,3 +155,7 @@ class World:
                     Rect(pixel_x, pixel_y, TILE_SIZE, TILE_SIZE),
                     (0, 0, 0, 50)  # Semi-transparent black
                 )
+
+        # Draw buildings
+        for building in self.buildings:
+            building.draw(screen)

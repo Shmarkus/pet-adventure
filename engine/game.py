@@ -7,6 +7,8 @@ Manages the game state and coordinates all systems.
 from config.settings import *
 from engine.world import World
 from engine.player import Player
+from locations import Home, FoodStore, ToyStore, Park, ChoreHouse
+from pygame import K_e
 
 
 class Game:
@@ -23,6 +25,12 @@ class Game:
         # Create player
         self.player = Player(PLAYER_START_X, PLAYER_START_Y)
 
+        # Create and add buildings
+        self._setup_buildings()
+
+        # Track which building we're in
+        self.current_building = None
+
         # Game state
         self.paused = False
 
@@ -30,6 +38,20 @@ class Game:
         self.money = STARTING_MONEY
         self.hunger = STARTING_HUNGER
         self.happiness = STARTING_HAPPINESS
+
+    def _setup_buildings(self):
+        """Create all buildings and add them to the world"""
+        # ⭐ ADD NEW BUILDINGS HERE!
+        buildings = [
+            Home(),
+            FoodStore(),
+            ToyStore(),
+            Park(),
+            ChoreHouse(),
+        ]
+
+        for building in buildings:
+            self.world.add_building(building)
 
     def update(self, keyboard):
         """
@@ -53,6 +75,18 @@ class Game:
         elif keyboard.right or keyboard.d:
             self.player.try_move(1, 0, self.world)
 
+    def on_key_down(self, key):
+        """
+        Handle key press.
+
+        Called from main.py when a key is pressed.
+        """
+        # E to enter building
+        if key == K_e:
+            building = self.world.get_building_at_player(self.player)
+            if building:
+                building.enter(self)
+
     def draw(self, screen):
         """
         Draw everything.
@@ -64,16 +98,27 @@ class Game:
         screen.clear()
         screen.fill(COLOR_SKY)
 
-        # Draw world
+        # Draw world (includes buildings now)
         self.world.draw(screen)
 
         # Draw player
         self.player.draw(screen)
 
-        # Draw instructions (Phase 1 only)
-        screen.draw.text(
-            "Arrow keys or WASD to move",
-            (10, SCREEN_HEIGHT - 30),
-            color=COLOR_WHITE,
-            fontsize=20
-        )
+        # Draw hint if at building entrance
+        building = self.world.get_building_at_player(self.player)
+        if building:
+            hint = f"Press E to enter {building.name}"
+            screen.draw.text(
+                hint,
+                (SCREEN_WIDTH // 2 - 100, SCREEN_HEIGHT - 30),
+                color=COLOR_YELLOW,
+                fontsize=20
+            )
+        else:
+            # Draw instructions when not at building
+            screen.draw.text(
+                "Arrow keys or WASD to move",
+                (10, SCREEN_HEIGHT - 30),
+                color=COLOR_WHITE,
+                fontsize=20
+            )

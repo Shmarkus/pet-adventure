@@ -45,6 +45,9 @@ def on_key_down(key):
     Args:
         key: The key that was pressed
     """
+    # Pass to game
+    game.on_key_down(key)
+
     # P to pause/unpause
     if key == keys.P:
         game.paused = not game.paused
