@@ -6,6 +6,8 @@ Base class for all buildings in the game.
 
 from config.settings import *
 from pygame import Rect
+import pygame
+import os
 
 
 class Building:
@@ -33,7 +35,13 @@ class Building:
         self.tile_y = tile_y
         self.color = color
         self.entrance_side = entrance_side
-        self.sprite = sprite
+
+        # Load sprite image with proper alpha channel if provided
+        self.sprite_image = None
+        if sprite:
+            sprite_path = os.path.join('images', f'{sprite}.png')
+            if os.path.exists(sprite_path):
+                self.sprite_image = pygame.image.load(sprite_path).convert_alpha()
 
         # Pixel position (for drawing)
         self.pixel_x = tile_x * TILE_SIZE
@@ -86,9 +94,9 @@ class Building:
             screen: Pygame Zero screen object
         """
         # Draw building - use sprite if provided, otherwise use colored square
-        if self.sprite:
-            # Draw sprite
-            screen.blit(self.sprite, (self.pixel_x, self.pixel_y + Y_OFFSET))
+        if self.sprite_image:
+            # Draw sprite with transparency
+            screen.surface.blit(self.sprite_image, (self.pixel_x, self.pixel_y + Y_OFFSET))
         else:
             # Draw building as a colored square
             screen.draw.filled_rect(
