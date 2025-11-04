@@ -35,7 +35,20 @@ class FoodStore(Building):
             else:
                 game.show_message(f"Need ${FOOD_PRICE}!")
 
+        def buy_jumbo_pack():
+            if game.money >= FOOD_JUMBO_PRICE:
+                if game.food_count + 5 <= MAX_FOOD:
+                    game.money -= FOOD_JUMBO_PRICE
+                    game.food_count += 5
+                    game.show_message(f"Bought jumbo pack! +5 food for ${FOOD_JUMBO_PRICE}!")
+                else:
+                    space_left = MAX_FOOD - game.food_count
+                    game.show_message(f"Not enough space! Need {5 - space_left} more slots")
+            else:
+                game.show_message(f"Need ${FOOD_JUMBO_PRICE}!")
+
         menu.add_option(f"Buy food (${FOOD_PRICE})", buy_food)
+        menu.add_option(f"Buy jumbo pack - 5 food (${FOOD_JUMBO_PRICE})", buy_jumbo_pack)
 
         menu.show()
         game.current_menu = menu

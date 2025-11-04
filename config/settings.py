@@ -52,6 +52,7 @@ HAPPINESS_DECAY = 3.0            # Seconds per -1 happiness
 
 # Prices
 FOOD_PRICE = 10
+FOOD_JUMBO_PRICE = 30            # Jumbo pack: 5 food for price of 3
 TOY_PRICE = 20
 
 # Effects
