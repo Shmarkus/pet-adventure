@@ -45,6 +45,13 @@ def on_key_down(key):
     Args:
         key: The key that was pressed
     """
+    global game
+
+    # R to restart after game over (handle here to properly recreate game object)
+    if game.game_over and key == keys.R:
+        game = Game()
+        return
+
     # Pass to game
     game.on_key_down(key)
 

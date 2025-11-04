@@ -10,7 +10,7 @@ from engine.player import Player
 from locations import Home, FoodStore, ToyStore, Park, ChoreHouse, Library, School, Cafe, EmptyBuilding
 from entities.stat import DecayingStat
 from ui.hud import HUD
-from pygame import K_e, K_r
+from pygame import K_e
 
 
 class Game:
@@ -131,15 +131,12 @@ class Game:
         self.message = text
         self.message_timer = duration
 
-    def restart(self):
-        """Restart the game"""
-        self.__init__()
-
     def on_key_down(self, key):
         """
         Handle key press.
 
         Called from main.py when a key is pressed.
+        Note: R key for restart is handled in main.py
         """
         # If menu is open, pass key to menu
         if self.current_menu and self.current_menu.visible:
@@ -147,11 +144,6 @@ class Game:
             if not should_stay_open:
                 self.current_menu.hide()
                 self.current_menu = None
-            return
-
-        # R to restart after game over
-        if self.game_over and key == K_r:
-            self.restart()
             return
 
         # E to enter building
