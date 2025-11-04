@@ -29,6 +29,8 @@ class ChoreHouse(Building):
         quests = [
             {"type": "book", "name": "Bring me a book from the library"},
             {"type": "coffee", "name": "Get me a coffee from the cafe"},
+            {"type": "food", "name": "Bring me some food from the store"},
+            {"type": "toy", "name": "Bring me a toy from the toy store"},
         ]
         return random.choice(quests)
 
@@ -66,6 +68,24 @@ class ChoreHouse(Building):
                     game.show_message(f"Quest complete! Earned ${CHORE_PAY}!")
                 else:
                     game.show_message("Need coffee from the cafe!")
+            elif quest_type == "food":
+                if game.food_count > 0:
+                    game.food_count -= 1
+                    game.money += CHORE_PAY
+                    self.last_chore_time = current_time
+                    self.current_quest = self._generate_quest()
+                    game.show_message(f"Quest complete! Earned ${CHORE_PAY}!")
+                else:
+                    game.show_message("Need food from the food store!")
+            elif quest_type == "toy":
+                if game.toy_count > 0:
+                    game.toy_count -= 1
+                    game.money += CHORE_PAY
+                    self.last_chore_time = current_time
+                    self.current_quest = self._generate_quest()
+                    game.show_message(f"Quest complete! Earned ${CHORE_PAY}!")
+                else:
+                    game.show_message("Need a toy from the toy store!")
 
         # Show current quest in menu option
         menu.add_option(f"{self.current_quest['name']} (+${CHORE_PAY})", do_quest)
