@@ -56,11 +56,14 @@ TOY_PRICE = 20
 
 # Effects
 FOOD_RESTORE = 30
-TOY_FUN = 25
+TOY_FUN = 25                     # No longer used (dynamic based on toy count)
 WALK_HAPPINESS = 15
 WALK_HUNGER_COST = 5
 CHORE_PAY = 30
+
+# Cooldowns
 CHORE_COOLDOWN = 10.0            # Seconds between chores
+PLAY_COOLDOWN = 15.0             # Seconds between playing with toys
 
 # Inventory limits
 MAX_FOOD = 10

@@ -7,6 +7,7 @@ Where you can feed and play with your dog.
 from entities.building import Building
 from config.settings import *
 from ui.menu import Menu
+import time
 
 
 class Home(Building):
@@ -20,6 +21,7 @@ class Home(Building):
             color=(139, 69, 19),  # Brown
             entrance_side='south'  # Enter from below (faces main road, center position)
         )
+        self.last_play_time = 0
 
     def enter(self, game):
         """Enter home - show menu"""
@@ -38,9 +40,18 @@ class Home(Building):
 
         # Play with dog option (happiness gained = number of toys)
         def play_with_dog():
+            current_time = time.time()
+            time_since_play = current_time - self.last_play_time
+
+            if time_since_play < PLAY_COOLDOWN:
+                remaining = int(PLAY_COOLDOWN - time_since_play)
+                game.show_message(f"Dog is resting! Wait {remaining}s")
+                return
+
             if game.toy_count > 0:
                 happiness_gain = game.toy_count
                 game.happiness.change(happiness_gain)
+                self.last_play_time = current_time
                 game.show_message(f"Dog played with {game.toy_count} toys! +{happiness_gain} happiness")
             else:
                 game.show_message("No toys! Go buy some.")
