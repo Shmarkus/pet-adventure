@@ -77,9 +77,6 @@ The virtual environment is already created. To activate it:
 ```bash
 # On Linux/macOS
 source venv/bin/activate
-
-# On Windows
-venv\Scripts\activate
 ```
 
 ### 3. Install Dependencies
@@ -116,29 +113,7 @@ Once implemented, you can run the game by:
 - Clicking the green play button in the toolbar
 - Or from terminal: `python main.py`
 
-## Development Phases
-
-The game is designed to be built in three phases:
-
-### Phase 1: Movement & World (Weekend 1)
-- Create game window and tile-based world
-- Implement player movement with collision detection
-- Set up basic game loop
-
-### Phase 2: Buildings & Locations (Weekend 2)
-- Add Building base class
-- Create 5 interactive locations
-- Implement "Press E to enter" system
-
-### Phase 3: Game Mechanics (Weekend 3)
-- Add hunger/happiness stats with decay
-- Implement money and inventory systems
-- Wire up all building actions
-- Add game over conditions
-
-See `doc/pygame-zero-complete-spec.md` for complete implementation details.
-
-## How to Play (Once Implemented)
+## How to Play
 
 ### Controls
 - **Arrow Keys** or **WASD** - Move player
