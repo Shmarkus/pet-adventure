@@ -36,11 +36,12 @@ class Home(Building):
 
         menu.add_option("Feed dog", feed_dog)
 
-        # Play with dog option
+        # Play with dog option (happiness gained = number of toys)
         def play_with_dog():
             if game.toy_count > 0:
-                game.happiness.change(TOY_FUN)
-                game.show_message(f"Dog played! +{TOY_FUN} happiness")
+                happiness_gain = game.toy_count
+                game.happiness.change(happiness_gain)
+                game.show_message(f"Dog played with {game.toy_count} toys! +{happiness_gain} happiness")
             else:
                 game.show_message("No toys! Go buy some.")
 
