@@ -72,8 +72,9 @@ class Game:
         for building in buildings:
             self.world.add_building(building)
 
-        # Generate decorative bushes on grass tiles
+        # Generate decorative elements on grass tiles
         self.world.generate_bushes(count=25)
+        self.world.generate_trees(count=15)
 
     def update(self, keyboard):
         """

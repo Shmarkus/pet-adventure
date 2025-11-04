@@ -27,8 +27,9 @@ class World:
         # Track buildings (added in Phase 2)
         self.buildings = []
 
-        # Decorative bushes for visual variety
+        # Decorative elements for visual variety
         self.bushes = []
+        self.trees = []
 
     def _create_map(self):
         """
@@ -138,6 +139,31 @@ class World:
         # Store bush positions (tile coordinates)
         self.bushes = bush_positions
 
+    def generate_trees(self, count=15):
+        """
+        Generate decorative trees on grass tiles.
+
+        Args:
+            count: Number of trees to place (default: 15)
+        """
+        # Find all available grass tiles (not roads, walls, or buildings)
+        available_tiles = []
+        for y in range(1, GRID_HEIGHT - 1):
+            for x in range(1, GRID_WIDTH - 1):
+                if self.grid[y][x] == 0:  # Grass tile
+                    # Avoid positions already occupied by bushes
+                    if (x, y) not in self.bushes:
+                        available_tiles.append((x, y))
+
+        # Randomly select positions for trees
+        if len(available_tiles) > count:
+            tree_positions = random.sample(available_tiles, count)
+        else:
+            tree_positions = available_tiles
+
+        # Store tree positions (tile coordinates)
+        self.trees = tree_positions
+
     def get_building_at_player(self, player):
         """
         Check if player is at any building entrance.
@@ -187,6 +213,12 @@ class World:
             pixel_x = bush_x * TILE_SIZE
             pixel_y = bush_y * TILE_SIZE + Y_OFFSET
             screen.blit('bush', (pixel_x, pixel_y))
+
+        # Draw trees (taller decorative elements)
+        for tree_x, tree_y in self.trees:
+            pixel_x = tree_x * TILE_SIZE
+            pixel_y = tree_y * TILE_SIZE + Y_OFFSET
+            screen.blit('tree', (pixel_x, pixel_y))
 
         # Draw buildings
         for building in self.buildings:
