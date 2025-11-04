@@ -22,6 +22,7 @@ class Home(Building):
             entrance_side='south'  # Enter from below (faces main road, center position)
         )
         self.last_play_time = 0
+        self.last_feed_time = 0
 
     def enter(self, game):
         """Enter home - show menu"""
@@ -29,9 +30,18 @@ class Home(Building):
 
         # Feed dog option
         def feed_dog():
+            current_time = time.time()
+            time_since_feed = current_time - self.last_feed_time
+
+            if time_since_feed < FEED_COOLDOWN:
+                remaining = int(FEED_COOLDOWN - time_since_feed)
+                game.show_message(f"Dog is full! Wait {remaining}s")
+                return
+
             if game.food_count > 0:
                 game.food_count -= 1
                 game.hunger.change(FOOD_RESTORE)
+                self.last_feed_time = current_time
                 game.show_message(f"Dog ate! +{FOOD_RESTORE} hunger")
             else:
                 game.show_message("No food! Go buy some.")

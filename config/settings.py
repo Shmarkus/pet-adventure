@@ -61,9 +61,11 @@ WALK_HAPPINESS = 15
 WALK_HUNGER_COST = 5
 CHORE_PAY = 30
 
-# Cooldowns
+# Cooldowns (prevent spam, encourage exploration)
 CHORE_COOLDOWN = 10.0            # Seconds between chores
 PLAY_COOLDOWN = 15.0             # Seconds between playing with toys
+FEED_COOLDOWN = 10.0             # Seconds between feeding
+WALK_COOLDOWN = 12.0             # Seconds between walks
 
 # Inventory limits
 MAX_FOOD = 10
