@@ -17,7 +17,8 @@ class ChoreHouse(Building):
             name="Chores",
             tile_x=12,
             tile_y=15,
-            color=(184, 134, 11)  # Dark goldenrod
+            color=(184, 134, 11),  # Dark goldenrod
+            entrance_side='north'  # Enter from above
         )
         self.last_chore_time = 0
 

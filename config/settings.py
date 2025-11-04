@@ -37,9 +37,9 @@ PLAYER_SPEED = TILE_SIZE         # Move one tile at a time
 MOVE_COOLDOWN = 0.2              # Seconds between moves
 
 # Phase 3 settings - Game mechanics
-STARTING_MONEY = 50
-STARTING_HUNGER = 100
-STARTING_HAPPINESS = 100
+STARTING_MONEY = 2
+STARTING_HUNGER = 50
+STARTING_HAPPINESS = 50
 STARTING_FOOD = 2
 STARTING_TOYS = 1
 

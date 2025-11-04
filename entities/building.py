@@ -16,7 +16,7 @@ class Building:
     what happens when the player enters.
     """
 
-    def __init__(self, name, tile_x, tile_y, color=COLOR_WALL):
+    def __init__(self, name, tile_x, tile_y, color=COLOR_WALL, entrance_side='south'):
         """
         Create a building.
 
@@ -25,11 +25,13 @@ class Building:
             tile_x: Tile X coordinate
             tile_y: Tile Y coordinate
             color: Color to draw building
+            entrance_side: Which side the entrance is on ('north', 'south', 'east', 'west')
         """
         self.name = name
         self.tile_x = tile_x
         self.tile_y = tile_y
         self.color = color
+        self.entrance_side = entrance_side
 
         # Pixel position (for drawing)
         self.pixel_x = tile_x * TILE_SIZE
@@ -39,7 +41,7 @@ class Building:
         """
         Check if player is at the entrance.
 
-        Player is at entrance if on the same tile or adjacent.
+        Player must be at the specific entrance side.
 
         Args:
             player: The player object
@@ -47,11 +49,21 @@ class Building:
         Returns:
             True if player is at entrance
         """
-        dx = abs(player.tile_x - self.tile_x)
-        dy = abs(player.tile_y - self.tile_y)
+        # Check based on entrance side
+        if self.entrance_side == 'south':
+            # Player must be below building
+            return player.tile_x == self.tile_x and player.tile_y == self.tile_y + 1
+        elif self.entrance_side == 'north':
+            # Player must be above building
+            return player.tile_x == self.tile_x and player.tile_y == self.tile_y - 1
+        elif self.entrance_side == 'east':
+            # Player must be to the right of building
+            return player.tile_x == self.tile_x + 1 and player.tile_y == self.tile_y
+        elif self.entrance_side == 'west':
+            # Player must be to the left of building
+            return player.tile_x == self.tile_x - 1 and player.tile_y == self.tile_y
 
-        # Within 1 tile (including diagonals)
-        return dx <= 1 and dy <= 1
+        return False
 
     def enter(self, game):
         """
@@ -77,11 +89,25 @@ class Building:
             self.color
         )
 
-        # Draw border
-        screen.draw.rect(
-            Rect(self.pixel_x, self.pixel_y + Y_OFFSET, TILE_SIZE, TILE_SIZE),
-            COLOR_BLACK
-        )
+        # Draw border lines individually (skip entrance side)
+        px = self.pixel_x
+        py = self.pixel_y + Y_OFFSET
+
+        # Top line (north side)
+        if self.entrance_side != 'north':
+            screen.draw.line((px, py), (px + TILE_SIZE, py), COLOR_BLACK)
+
+        # Bottom line (south side)
+        if self.entrance_side != 'south':
+            screen.draw.line((px, py + TILE_SIZE), (px + TILE_SIZE, py + TILE_SIZE), COLOR_BLACK)
+
+        # Left line (west side)
+        if self.entrance_side != 'west':
+            screen.draw.line((px, py), (px, py + TILE_SIZE), COLOR_BLACK)
+
+        # Right line (east side)
+        if self.entrance_side != 'east':
+            screen.draw.line((px + TILE_SIZE, py), (px + TILE_SIZE, py + TILE_SIZE), COLOR_BLACK)
 
         # Draw name above building
         screen.draw.text(

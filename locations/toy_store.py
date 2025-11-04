@@ -16,7 +16,8 @@ class ToyStore(Building):
             name="Toy Store",
             tile_x=19,
             tile_y=5,
-            color=(255, 192, 203)  # Pink
+            color=(255, 192, 203),  # Pink
+            entrance_side='south'  # Enter from below
         )
 
     def enter(self, game):

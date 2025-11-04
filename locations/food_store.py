@@ -16,7 +16,8 @@ class FoodStore(Building):
             name="Food Store",
             tile_x=5,
             tile_y=5,
-            color=(255, 165, 0)  # Orange
+            color=(255, 165, 0),  # Orange
+            entrance_side='south'  # Enter from below
         )
 
     def enter(self, game):

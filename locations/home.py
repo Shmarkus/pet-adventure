@@ -17,7 +17,8 @@ class Home(Building):
             name="Home",
             tile_x=12,
             tile_y=9,
-            color=(139, 69, 19)  # Brown
+            color=(139, 69, 19),  # Brown
+            entrance_side='south'  # Enter from below
         )
 
     def enter(self, game):

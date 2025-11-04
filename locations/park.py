@@ -16,7 +16,8 @@ class Park(Building):
             name="Park",
             tile_x=19,
             tile_y=13,
-            color=(34, 139, 34)  # Green
+            color=(34, 139, 34),  # Green
+            entrance_side='north'  # Enter from above
         )
 
     def enter(self, game):
