@@ -14,7 +14,7 @@ class Park(Building):
     def __init__(self):
         super().__init__(
             name="Park",
-            tile_x=15,
+            tile_x=17,
             tile_y=13,
             color=(34, 139, 34),  # Green
             entrance_side='north'  # Enter from above (faces main road)

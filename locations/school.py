@@ -24,7 +24,7 @@ class School(Building):
     def __init__(self):
         super().__init__(
             name="School",
-            tile_x=19,
+            tile_x=22,
             tile_y=5,
             color=(65, 105, 225),  # Royal blue (academic feel)
             entrance_side='south'

@@ -24,7 +24,7 @@ class Cafe(Building):
     def __init__(self):
         super().__init__(
             name="Cafe",
-            tile_x=9,
+            tile_x=7,
             tile_y=13,
             color=(160, 82, 45),  # Sienna brown (coffee color)
             entrance_side='north'

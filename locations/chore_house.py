@@ -15,7 +15,7 @@ class ChoreHouse(Building):
     def __init__(self):
         super().__init__(
             name="Chores",
-            tile_x=5,
+            tile_x=2,
             tile_y=13,
             color=(184, 134, 11),  # Dark goldenrod
             entrance_side='north'  # Enter from above (faces main road)

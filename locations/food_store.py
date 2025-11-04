@@ -14,7 +14,7 @@ class FoodStore(Building):
     def __init__(self):
         super().__init__(
             name="Food Store",
-            tile_x=5,
+            tile_x=2,
             tile_y=5,
             color=(255, 165, 0),  # Orange
             entrance_side='south'  # Enter from below

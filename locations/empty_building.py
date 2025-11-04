@@ -35,7 +35,7 @@ class EmptyBuilding(Building):
     def __init__(self):
         super().__init__(
             name="???",  # ⭐ CHANGE ME! What is this building?
-            tile_x=19,
+            tile_x=22,
             tile_y=13,
             color=(128, 128, 128),  # ⭐ CHANGE ME! Pick a color!
             entrance_side='north'

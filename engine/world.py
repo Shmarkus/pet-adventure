@@ -44,7 +44,7 @@ class World:
             grid[y][0] = 1              # Left wall
             grid[y][GRID_WIDTH - 1] = 1   # Right wall
 
-        # Add grid road system connecting all buildings
+        # Add grid road system with buildings BETWEEN roads
 
         # Horizontal roads (3 streets)
         # North street (for north building entrances at y=5)
@@ -59,11 +59,12 @@ class World:
         for x in range(1, GRID_WIDTH - 1):
             grid[12][x] = 2
 
-        # Vertical roads connecting buildings to streets (5 avenues)
-        building_x_positions = [5, 9, 12, 15, 19]
-        for building_x in building_x_positions:
+        # Vertical roads (avenues) - buildings will be BETWEEN these
+        # 4 avenues positioned so buildings fit between them
+        avenue_x_positions = [4, 10, 15, 20]
+        for avenue_x in avenue_x_positions:
             for y in range(1, GRID_HEIGHT - 1):
-                grid[y][building_x] = 2
+                grid[y][avenue_x] = 2
 
         return grid
 

@@ -24,7 +24,7 @@ class Library(Building):
     def __init__(self):
         super().__init__(
             name="Library",
-            tile_x=9,
+            tile_x=7,
             tile_y=5,
             color=(139, 90, 43),  # Brown (like old books)
             entrance_side='south'
