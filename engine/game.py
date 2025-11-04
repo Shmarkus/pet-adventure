@@ -49,9 +49,11 @@ class Game:
         self.current_menu = None
 
         # Game state
+        self.game_started = False
         self.paused = False
         self.game_over = False
         self.game_over_reason = ""
+        self.game_won = False
         self.message = ""
         self.message_timer = 0
 
@@ -88,12 +90,17 @@ class Game:
         Args:
             keyboard: Pygame Zero keyboard object
         """
-        if self.paused or self.game_over:
+        if not self.game_started or self.paused or self.game_over or self.game_won:
             return
 
         # Update stats
         self.hunger.update(1/60)  # Assuming 60 FPS
         self.happiness.update(1/60)
+
+        # Check win condition
+        if self.happiness.is_full():
+            self.game_won = True
+            return
 
         # Check game over
         if self.hunger.is_empty():
@@ -196,6 +203,14 @@ class Game:
         if self.current_menu:
             self.current_menu.draw(screen)
 
+        # Draw start screen
+        if not self.game_started:
+            self.draw_start_screen(screen)
+
+        # Draw win screen
+        if self.game_won:
+            self.draw_win_screen(screen)
+
         # Draw game over
         if self.game_over:
             self.draw_game_over(screen)
@@ -230,4 +245,113 @@ class Game:
             (SCREEN_WIDTH // 2 - 100, SCREEN_HEIGHT // 2 + 80),
             color=COLOR_YELLOW,
             fontsize=20
+        )
+
+    def draw_win_screen(self, screen):
+        """Draw win screen"""
+        from pygame import Rect
+
+        # Dark overlay
+        screen.draw.filled_rect(
+            Rect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT),
+            (0, 0, 0, 200)
+        )
+
+        # Win text
+        screen.draw.text(
+            "YOU WIN!",
+            (SCREEN_WIDTH // 2 - 100, SCREEN_HEIGHT // 2 - 50),
+            color=COLOR_GREEN,
+            fontsize=48
+        )
+
+        screen.draw.text(
+            "Your dog is perfectly happy!",
+            (SCREEN_WIDTH // 2 - 150, SCREEN_HEIGHT // 2 + 20),
+            color=COLOR_WHITE,
+            fontsize=24
+        )
+
+        screen.draw.text(
+            "Press R to play again",
+            (SCREEN_WIDTH // 2 - 100, SCREEN_HEIGHT // 2 + 80),
+            color=COLOR_YELLOW,
+            fontsize=20
+        )
+
+    def draw_start_screen(self, screen):
+        """Draw start screen with instructions"""
+        from pygame import Rect
+
+        # Semi-transparent overlay
+        screen.draw.filled_rect(
+            Rect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT),
+            (0, 0, 0, 220)
+        )
+
+        # Title
+        screen.draw.text(
+            "DOG CARE ADVENTURE",
+            (SCREEN_WIDTH // 2 - 180, SCREEN_HEIGHT // 2 - 150),
+            color=COLOR_YELLOW,
+            fontsize=40
+        )
+
+        # Objective
+        screen.draw.text(
+            "OBJECTIVE:",
+            (SCREEN_WIDTH // 2 - 300, SCREEN_HEIGHT // 2 - 70),
+            color=COLOR_WHITE,
+            fontsize=28
+        )
+
+        screen.draw.text(
+            "Get your dog's happiness to 100",
+            (SCREEN_WIDTH // 2 - 300, SCREEN_HEIGHT // 2 - 30),
+            color=COLOR_GREEN,
+            fontsize=22
+        )
+
+        screen.draw.text(
+            "before hunger or happiness reach 0!",
+            (SCREEN_WIDTH // 2 - 300, SCREEN_HEIGHT // 2 + 5),
+            color=COLOR_RED,
+            fontsize=22
+        )
+
+        # Controls
+        screen.draw.text(
+            "CONTROLS:",
+            (SCREEN_WIDTH // 2 - 300, SCREEN_HEIGHT // 2 + 50),
+            color=COLOR_WHITE,
+            fontsize=24
+        )
+
+        screen.draw.text(
+            "Arrow Keys / WASD - Move",
+            (SCREEN_WIDTH // 2 - 300, SCREEN_HEIGHT // 2 + 85),
+            color=COLOR_WHITE,
+            fontsize=18
+        )
+
+        screen.draw.text(
+            "E - Enter building",
+            (SCREEN_WIDTH // 2 - 300, SCREEN_HEIGHT // 2 + 110),
+            color=COLOR_WHITE,
+            fontsize=18
+        )
+
+        screen.draw.text(
+            "P - Pause",
+            (SCREEN_WIDTH // 2 - 300, SCREEN_HEIGHT // 2 + 135),
+            color=COLOR_WHITE,
+            fontsize=18
+        )
+
+        # Start instruction
+        screen.draw.text(
+            "Press SPACE to start",
+            (SCREEN_WIDTH // 2 - 120, SCREEN_HEIGHT // 2 + 180),
+            color=COLOR_YELLOW,
+            fontsize=24
         )

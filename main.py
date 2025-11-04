@@ -47,8 +47,13 @@ def on_key_down(key):
     """
     global game
 
-    # R to restart after game over (handle here to properly recreate game object)
-    if game.game_over and key == keys.R:
+    # SPACE to start the game
+    if not game.game_started and key == keys.SPACE:
+        game.game_started = True
+        return
+
+    # R to restart after game over or win (handle here to properly recreate game object)
+    if (game.game_over or game.game_won) and key == keys.R:
         game = Game()
         return
 
