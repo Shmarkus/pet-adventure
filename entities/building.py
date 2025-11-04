@@ -16,7 +16,7 @@ class Building:
     what happens when the player enters.
     """
 
-    def __init__(self, name, tile_x, tile_y, color=COLOR_WALL, entrance_side='south'):
+    def __init__(self, name, tile_x, tile_y, color=COLOR_WALL, entrance_side='south', sprite=None):
         """
         Create a building.
 
@@ -24,14 +24,16 @@ class Building:
             name: Building name (e.g., "Food Store")
             tile_x: Tile X coordinate
             tile_y: Tile Y coordinate
-            color: Color to draw building
+            color: Color to draw building (used if no sprite)
             entrance_side: Which side the entrance is on ('north', 'south', 'east', 'west')
+            sprite: Optional sprite name (e.g., 'home' loads images/home.png)
         """
         self.name = name
         self.tile_x = tile_x
         self.tile_y = tile_y
         self.color = color
         self.entrance_side = entrance_side
+        self.sprite = sprite
 
         # Pixel position (for drawing)
         self.pixel_x = tile_x * TILE_SIZE
@@ -83,31 +85,36 @@ class Building:
         Args:
             screen: Pygame Zero screen object
         """
-        # Draw building as a colored square
-        screen.draw.filled_rect(
-            Rect(self.pixel_x, self.pixel_y + Y_OFFSET, TILE_SIZE, TILE_SIZE),
-            self.color
-        )
+        # Draw building - use sprite if provided, otherwise use colored square
+        if self.sprite:
+            # Draw sprite
+            screen.blit(self.sprite, (self.pixel_x, self.pixel_y + Y_OFFSET))
+        else:
+            # Draw building as a colored square
+            screen.draw.filled_rect(
+                Rect(self.pixel_x, self.pixel_y + Y_OFFSET, TILE_SIZE, TILE_SIZE),
+                self.color
+            )
 
-        # Draw border lines individually (skip entrance side)
-        px = self.pixel_x
-        py = self.pixel_y + Y_OFFSET
+            # Draw border lines individually (skip entrance side)
+            px = self.pixel_x
+            py = self.pixel_y + Y_OFFSET
 
-        # Top line (north side)
-        if self.entrance_side != 'north':
-            screen.draw.line((px, py), (px + TILE_SIZE, py), COLOR_BLACK)
+            # Top line (north side)
+            if self.entrance_side != 'north':
+                screen.draw.line((px, py), (px + TILE_SIZE, py), COLOR_BLACK)
 
-        # Bottom line (south side)
-        if self.entrance_side != 'south':
-            screen.draw.line((px, py + TILE_SIZE), (px + TILE_SIZE, py + TILE_SIZE), COLOR_BLACK)
+            # Bottom line (south side)
+            if self.entrance_side != 'south':
+                screen.draw.line((px, py + TILE_SIZE), (px + TILE_SIZE, py + TILE_SIZE), COLOR_BLACK)
 
-        # Left line (west side)
-        if self.entrance_side != 'west':
-            screen.draw.line((px, py), (px, py + TILE_SIZE), COLOR_BLACK)
+            # Left line (west side)
+            if self.entrance_side != 'west':
+                screen.draw.line((px, py), (px, py + TILE_SIZE), COLOR_BLACK)
 
-        # Right line (east side)
-        if self.entrance_side != 'east':
-            screen.draw.line((px + TILE_SIZE, py), (px + TILE_SIZE, py + TILE_SIZE), COLOR_BLACK)
+            # Right line (east side)
+            if self.entrance_side != 'east':
+                screen.draw.line((px + TILE_SIZE, py), (px + TILE_SIZE, py + TILE_SIZE), COLOR_BLACK)
 
         # Draw name above building
         screen.draw.text(
