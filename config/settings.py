@@ -34,7 +34,10 @@ GRID_HEIGHT = 18                 # 18 tiles tall
 PLAYER_START_X = 12              # Starting tile X (center)
 PLAYER_START_Y = 9               # Starting tile Y (center)
 PLAYER_SPEED = TILE_SIZE         # Move one tile at a time
-MOVE_COOLDOWN = 0.2              # Seconds between moves
+
+# Movement cooldowns (terrain-based)
+ROAD_MOVE_COOLDOWN = 0.15        # Fast movement on roads
+GRASS_MOVE_COOLDOWN = 0.4        # Slower movement on grass
 
 # Phase 3 settings - Game mechanics
 STARTING_MONEY = 2

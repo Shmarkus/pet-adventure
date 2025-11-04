@@ -49,7 +49,7 @@ class Player:
 
         # Movement cooldown (prevents moving too fast)
         self.last_move_time = 0
-        self.move_cooldown = MOVE_COOLDOWN
+        self.move_cooldown = GRASS_MOVE_COOLDOWN  # Start with grass cooldown
 
     def can_move(self):
         """Check if enough time has passed to move again"""
@@ -78,6 +78,15 @@ class Player:
 
         # Check if walkable
         if world.is_walkable(new_tile_x, new_tile_y):
+            # Get destination tile type to determine cooldown
+            dest_tile_type = world.grid[new_tile_y][new_tile_x]
+
+            # Set cooldown based on terrain
+            if dest_tile_type == 2:  # Road
+                self.move_cooldown = ROAD_MOVE_COOLDOWN
+            else:  # Grass (0) or other
+                self.move_cooldown = GRASS_MOVE_COOLDOWN
+
             # Move!
             self.tile_x = new_tile_x
             self.tile_y = new_tile_y
