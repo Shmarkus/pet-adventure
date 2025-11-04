@@ -12,13 +12,17 @@ A Pygame Zero-based educational game designed to teach Python programming to beg
 
 ## Features
 
-- **Tile-based world** with collision detection
-- **Resource management** (hunger, happiness, money)
-- **Multiple locations** (Home, Food Store, Toy Store, Park, Chore House)
+- **Tile-based world** with collision detection and village layout
+- **Terrain-based movement** - move faster on roads, slower on grass
+- **Resource management** (hunger, happiness, money, inventory)
+- **Multiple locations** (Home, Food Store, Toy Store, Park, Chore House, Library, Cafe, School, Empty Building)
+- **Fetch quest system** - complete quests by bringing items between buildings
 - **Interactive menus** for building actions
 - **Stat decay system** - stats decrease over time
+- **Action cooldowns** - prevents spam and encourages exploration
+- **Dynamic gameplay** - happiness from toys scales with inventory
 - **Game over conditions** when dog gets too hungry or sad
-- **Extensible architecture** - easy to add new locations and features
+- **Extensible architecture** - includes empty template buildings for easy customization
 
 ## Project Structure
 
@@ -40,7 +44,11 @@ pet-py/
 │   ├── food_store.py          # Food store
 │   ├── toy_store.py           # Toy store
 │   ├── park.py                # Park
-│   └── chore_house.py         # Chore house
+│   ├── chore_house.py         # Chore house (fetch quests)
+│   ├── library.py             # Library (borrow books)
+│   ├── cafe.py                # Cafe (get coffee)
+│   ├── school.py              # School (extensible template)
+│   └── empty_building.py      # Empty building (blank canvas)
 ├── ui/
 │   ├── hud.py                 # Heads-up display
 │   └── menu.py                # Menu system
@@ -141,10 +149,29 @@ See `doc/pygame-zero-complete-spec.md` for complete implementation details.
 - **R** - Restart (after game over)
 
 ### Game Mechanics
+
+**Basic Care:**
 - Keep your dog fed by buying food and feeding at home
 - Keep your dog happy by buying toys and playing at home
-- Earn money by doing chores
+- Playing with more toys gives more happiness (1 toy = +1, 5 toys = +5)
 - Walk your dog at the park for free happiness
+
+**Fetch Quest System:**
+- Visit the Chore House to see the current quest
+- Quests require bringing items: books (Library), coffee (Cafe), food (Food Store), or toys (Toy Store)
+- Complete quests to earn $30
+- New quest appears after each completion
+
+**Movement:**
+- Roads are faster to travel on (0.15s per tile)
+- Grass is slower (0.4s per tile) - plan your routes!
+
+**Action Cooldowns:**
+- Most actions have cooldowns to prevent spam
+- Buying has no cooldown (money is the limit)
+- Cooldowns encourage exploring different buildings
+
+**Game Over:**
 - Don't let hunger or happiness reach 0, or it's game over!
 
 ## How to Extend the Game
@@ -169,10 +196,14 @@ See `doc/pygame-zero-complete-spec.md` for complete implementation details.
 
 Edit `config/settings.py`:
 - `STARTING_MONEY` - Initial player money
-- `HUNGER_DECAY` - How fast hunger decreases
-- `HAPPINESS_DECAY` - How fast happiness decreases
+- `HUNGER_DECAY` - How fast hunger decreases (seconds per -1)
+- `HAPPINESS_DECAY` - How fast happiness decreases (seconds per -1)
 - `FOOD_PRICE`, `TOY_PRICE` - Item costs
-- `FOOD_RESTORE`, `TOY_FUN` - Effect amounts
+- `FOOD_RESTORE` - How much hunger food restores
+- `CHORE_PAY` - Money earned per quest
+- `ROAD_MOVE_COOLDOWN` - Movement speed on roads
+- `GRASS_MOVE_COOLDOWN` - Movement speed on grass
+- Action cooldowns: `PLAY_COOLDOWN`, `FEED_COOLDOWN`, `WALK_COOLDOWN`, `CHORE_COOLDOWN`, etc.
 
 ## Development Guidelines
 
@@ -190,6 +221,8 @@ This is an educational project designed for beginners:
 - World is a 2D grid (default: 25x18 tiles)
 - Each tile is 32x32 pixels
 - Tile types: 0=grass (walkable), 1=wall (blocked), 2=road (walkable), 3=building
+- Village layout: Buildings arranged around a town square with roads connecting them
+- Buildings have entrance on one side only (indicated by missing border line)
 
 ### Pygame Zero Integration
 - `main.py` defines the game loop
