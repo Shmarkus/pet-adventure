@@ -2,6 +2,8 @@
 
 A Pygame Zero-based educational game designed to teach Python programming to beginners. Players take care of a virtual dog by managing hunger, happiness, and money while exploring a tile-based world.
 
+![Game Screenshot](doc/screenshot.png)
+
 ## Project Overview
 
 **Platform:** Pygame Zero (Free)
@@ -149,6 +151,21 @@ Once implemented, you can run the game by:
 **Game Over:**
 - Don't let hunger or happiness reach 0, or it's game over!
 
+## Beginner Guides
+
+**New to game development or Python?** Check out our comprehensive beginner guides:
+
+- **[Beginner's Guide (English)](doc/BEGINNER_GUIDE.md)** - Step-by-step tutorials for customizing the game
+- **[Algajate juhend (Eesti keeles)](doc/BEGINNER_GUIDE_ET.md)** - Samm-sammuline õpetus mängu kohandamiseks
+
+These guides teach you how to:
+1. Add new buildings to the game
+2. Create new actions for existing buildings
+3. Adjust game parameters (difficulty, prices, stats)
+4. Understand which files are safe to modify
+
+Perfect for young programmers learning to code!
+
 ## How to Extend the Game
 
 ### Adding a New Location
@@ -167,6 +184,8 @@ Once implemented, you can run the game by:
    - Add import in `locations/__init__.py`
    - Add to buildings list in `engine/game.py._setup_buildings()`
 
+**For detailed step-by-step instructions, see the [Beginner's Guide](doc/BEGINNER_GUIDE.md)!**
+
 ### Modifying Game Balance
 
 Edit `config/settings.py`:
@@ -179,6 +198,8 @@ Edit `config/settings.py`:
 - `ROAD_MOVE_COOLDOWN` - Movement speed on roads
 - `GRASS_MOVE_COOLDOWN` - Movement speed on grass
 - Action cooldowns: `PLAY_COOLDOWN`, `FEED_COOLDOWN`, `WALK_COOLDOWN`, `CHORE_COOLDOWN`, etc.
+
+**For complete settings documentation, see the [Beginner's Guide](doc/BEGINNER_GUIDE.md#4-adjusting-game-parameters)!**
 
 ## Development Guidelines
 
@@ -212,6 +233,8 @@ This is an educational project designed for beginners:
 
 ## Documentation
 
+- **[Beginner's Guide (English)](doc/BEGINNER_GUIDE.md)** - Comprehensive guide for beginners learning to customize the game
+- **[Algajate juhend (Eesti keeles)](doc/BEGINNER_GUIDE_ET.md)** - Eestikeelne algajate juhend
 - **CLAUDE.md** - Guidance for AI assistants working on this codebase
 - **doc/pygame-zero-complete-spec.md** - Complete technical specification with implementation details
 
