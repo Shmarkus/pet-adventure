@@ -44,10 +44,16 @@ class World:
             grid[y][0] = 1              # Left wall
             grid[y][GRID_WIDTH - 1] = 1   # Right wall
 
-        # Add a road (horizontal, middle of screen)
+        # Add roads forming a town square crossroads
+        # Horizontal main road (middle of screen)
         road_y = GRID_HEIGHT // 2
         for x in range(1, GRID_WIDTH - 1):
             grid[road_y][x] = 2
+
+        # Vertical main road (center, creating crossroads)
+        road_x = GRID_WIDTH // 2
+        for y in range(1, GRID_HEIGHT - 1):
+            grid[y][road_x] = 2
 
         return grid
 

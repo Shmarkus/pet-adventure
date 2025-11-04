@@ -15,10 +15,10 @@ class ChoreHouse(Building):
     def __init__(self):
         super().__init__(
             name="Chores",
-            tile_x=12,
-            tile_y=15,
+            tile_x=5,
+            tile_y=13,
             color=(184, 134, 11),  # Dark goldenrod
-            entrance_side='north'  # Enter from above
+            entrance_side='north'  # Enter from above (faces main road)
         )
         self.last_chore_time = 0
 

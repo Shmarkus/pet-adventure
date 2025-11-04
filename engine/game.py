@@ -7,7 +7,7 @@ Manages the game state and coordinates all systems.
 from config.settings import *
 from engine.world import World
 from engine.player import Player
-from locations import Home, FoodStore, ToyStore, Park, ChoreHouse
+from locations import Home, FoodStore, ToyStore, Park, ChoreHouse, Library, School, Cafe, EmptyBuilding
 from entities.stat import DecayingStat
 from ui.hud import HUD
 from pygame import K_e, K_r
@@ -52,11 +52,17 @@ class Game:
         """Create all buildings and add them to the world"""
         # ⭐ ADD NEW BUILDINGS HERE!
         buildings = [
+            # North side of town square
             Home(),
             FoodStore(),
+            Library(),
             ToyStore(),
-            Park(),
+            School(),
+            # South side of town square
             ChoreHouse(),
+            Cafe(),
+            Park(),
+            EmptyBuilding(),
         ]
 
         for building in buildings:

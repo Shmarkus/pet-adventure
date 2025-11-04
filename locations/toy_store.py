@@ -14,10 +14,10 @@ class ToyStore(Building):
     def __init__(self):
         super().__init__(
             name="Toy Store",
-            tile_x=19,
+            tile_x=15,
             tile_y=5,
             color=(255, 192, 203),  # Pink
-            entrance_side='south'  # Enter from below
+            entrance_side='south'  # Enter from below (faces main road)
         )
 
     def enter(self, game):
