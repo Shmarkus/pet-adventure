@@ -46,14 +46,10 @@ class World:
 
         # Add grid road system with buildings BETWEEN roads
 
-        # Horizontal roads (3 streets)
+        # Horizontal roads (2 streets serving buildings)
         # North street (for north building entrances at y=5)
         for x in range(1, GRID_WIDTH - 1):
             grid[6][x] = 2
-
-        # Main street (center)
-        for x in range(1, GRID_WIDTH - 1):
-            grid[9][x] = 2
 
         # South street (for south building entrances at y=13)
         for x in range(1, GRID_WIDTH - 1):
