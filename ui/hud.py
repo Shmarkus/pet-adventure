@@ -111,3 +111,11 @@ class HUD:
             color=COLOR_WHITE,
             fontsize=18
         )
+
+        # Quest items
+        screen.draw.text(
+            f"Book: {game.book_count}  Coffee: {game.coffee_count}",
+            (SCREEN_WIDTH - 200, self.margin + 60),
+            color=COLOR_YELLOW,
+            fontsize=16
+        )

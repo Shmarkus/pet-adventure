@@ -7,10 +7,11 @@ from entities.building import Building
 from config.settings import *
 from ui.menu import Menu
 import time
+import random
 
 
 class ChoreHouse(Building):
-    """Neighbor's house for doing chores"""
+    """Neighbor's house for doing fetch quests"""
 
     def __init__(self):
         super().__init__(
@@ -21,24 +22,53 @@ class ChoreHouse(Building):
             entrance_side='north'  # Enter from above (faces main road)
         )
         self.last_chore_time = 0
+        self.current_quest = self._generate_quest()
+
+    def _generate_quest(self):
+        """Generate a random fetch quest"""
+        quests = [
+            {"type": "book", "name": "Bring me a book from the library"},
+            {"type": "coffee", "name": "Get me a coffee from the cafe"},
+        ]
+        return random.choice(quests)
 
     def enter(self, game):
-        """Enter chore house - show menu"""
+        """Enter chore house - complete fetch quests"""
         menu = Menu("CHORE HOUSE")
 
-        def do_chores():
+        def do_quest():
             current_time = time.time()
             time_since_chore = current_time - self.last_chore_time
 
-            if time_since_chore >= CHORE_COOLDOWN:
-                game.money += CHORE_PAY
-                self.last_chore_time = current_time
-                game.show_message(f"Earned ${CHORE_PAY}!")
-            else:
+            if time_since_chore < CHORE_COOLDOWN:
                 remaining = int(CHORE_COOLDOWN - time_since_chore)
-                game.show_message(f"Wait {remaining}s for next chore")
+                game.show_message(f"Wait {remaining}s for next quest")
+                return
 
-        menu.add_option(f"Do chores (+${CHORE_PAY})", do_chores)
+            quest_type = self.current_quest["type"]
+
+            # Check if player has required item
+            if quest_type == "book":
+                if game.book_count > 0:
+                    game.book_count -= 1
+                    game.money += CHORE_PAY
+                    self.last_chore_time = current_time
+                    self.current_quest = self._generate_quest()
+                    game.show_message(f"Quest complete! Earned ${CHORE_PAY}!")
+                else:
+                    game.show_message("Need a book from the library!")
+            elif quest_type == "coffee":
+                if game.coffee_count > 0:
+                    game.coffee_count -= 1
+                    game.money += CHORE_PAY
+                    self.last_chore_time = current_time
+                    self.current_quest = self._generate_quest()
+                    game.show_message(f"Quest complete! Earned ${CHORE_PAY}!")
+                else:
+                    game.show_message("Need coffee from the cafe!")
+
+        # Show current quest in menu option
+        menu.add_option(f"{self.current_quest['name']} (+${CHORE_PAY})", do_quest)
 
         menu.show()
         game.current_menu = menu

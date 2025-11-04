@@ -37,6 +37,10 @@ class Game:
         self.food_count = STARTING_FOOD
         self.toy_count = STARTING_TOYS
 
+        # Quest items
+        self.book_count = 0
+        self.coffee_count = 0
+
         # UI
         self.hud = HUD()
         self.current_menu = None

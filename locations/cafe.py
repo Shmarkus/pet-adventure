@@ -16,10 +16,11 @@ This is a TEMPLATE - you can change anything!
 from entities.building import Building
 from config.settings import *
 from ui.menu import Menu
+import time
 
 
 class Cafe(Building):
-    """Cafe location - EMPTY, ready to customize!"""
+    """Cafe location - Get coffee for quests!"""
 
     def __init__(self):
         super().__init__(
@@ -29,39 +30,26 @@ class Cafe(Building):
             color=(160, 82, 45),  # Sienna brown (coffee color)
             entrance_side='north'
         )
+        self.last_coffee_time = 0
 
     def enter(self, game):
-        """
-        Enter cafe - show menu
-
-        ⭐ TODO: Add your own menu options here!
-
-        Example ideas:
-        - Buy a treat (costs money, increases happiness)
-        - Order puppuccino (special drink)
-        - Socialize (meet other dogs, increase happiness)
-        - Relax (wait time, restore stats slowly)
-        """
+        """Enter cafe - get coffee for chores"""
         menu = Menu("CAFE")
 
-        # ⭐ ADD YOUR OWN OPTIONS HERE! ⭐
-        # Example:
-        # def buy_treat():
-        #     if game.money >= 15:
-        #         game.money -= 15
-        #         game.hunger.change(20)
-        #         game.happiness.change(10)
-        #         game.show_message("Yummy treat! +20 hunger, +10 happiness")
-        #     else:
-        #         game.show_message("Need $15!")
-        #
-        # menu.add_option("Buy treat ($15)", buy_treat)
+        def get_coffee():
+            current_time = time.time()
+            time_since_coffee = current_time - self.last_coffee_time
 
-        # This shows a placeholder for now
-        def coming_soon():
-            game.show_message("Cafe features coming soon!")
+            if time_since_coffee < GET_COFFEE_COOLDOWN:
+                remaining = int(GET_COFFEE_COOLDOWN - time_since_coffee)
+                game.show_message(f"Barista is busy! Wait {remaining}s")
+                return
 
-        menu.add_option("Order (TODO)", coming_soon)
+            game.coffee_count += 1
+            self.last_coffee_time = current_time
+            game.show_message("Got a coffee!")
+
+        menu.add_option("Get coffee (free)", get_coffee)
 
         menu.show()
         game.current_menu = menu
