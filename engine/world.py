@@ -49,20 +49,6 @@ class World:
         for x in range(1, GRID_WIDTH - 1):
             grid[road_y][x] = 2
 
-        # Add some decorative walls/obstacles
-        # Example: Small house outline
-        for x in range(5, 9):
-            grid[5][x] = 1
-            grid[8][x] = 1
-        grid[5][5] = 1
-        grid[5][8] = 1
-        grid[6][5] = 1
-        grid[6][8] = 1
-        grid[7][5] = 1
-        grid[7][8] = 1
-        grid[8][5] = 1
-        grid[8][8] = 1
-
         return grid
 
     def is_walkable(self, tile_x, tile_y):
