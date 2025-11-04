@@ -31,8 +31,8 @@ GRID_WIDTH = 25                  # 25 tiles wide
 GRID_HEIGHT = 18                 # 18 tiles tall
 
 # Player settings
-PLAYER_START_X = 12              # Starting tile X (center of town square)
-PLAYER_START_Y = 10              # Starting tile Y (just south of crossroads)
+PLAYER_START_X = 12              # Starting tile X (home position)
+PLAYER_START_Y = 5               # Starting tile Y (home position)
 PLAYER_SPEED = TILE_SIZE         # Move one tile at a time
 
 # Movement cooldowns (terrain-based)
