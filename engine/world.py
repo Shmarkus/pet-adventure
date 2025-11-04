@@ -6,6 +6,7 @@ Manages the tile grid, buildings, and walkable areas.
 
 from config.settings import *
 from pygame import Rect
+import random
 
 
 class World:
@@ -25,6 +26,9 @@ class World:
 
         # Track buildings (added in Phase 2)
         self.buildings = []
+
+        # Decorative bushes for visual variety
+        self.bushes = []
 
     def _create_map(self):
         """
@@ -111,6 +115,29 @@ class World:
         # Mark tile as non-walkable
         self.grid[building.tile_y][building.tile_x] = 3  # 3 = building
 
+    def generate_bushes(self, count=25):
+        """
+        Generate decorative bushes on grass tiles.
+
+        Args:
+            count: Number of bushes to place (default: 25)
+        """
+        # Find all available grass tiles (not roads, walls, or buildings)
+        available_tiles = []
+        for y in range(1, GRID_HEIGHT - 1):
+            for x in range(1, GRID_WIDTH - 1):
+                if self.grid[y][x] == 0:  # Grass tile
+                    available_tiles.append((x, y))
+
+        # Randomly select positions for bushes
+        if len(available_tiles) > count:
+            bush_positions = random.sample(available_tiles, count)
+        else:
+            bush_positions = available_tiles
+
+        # Store bush positions (tile coordinates)
+        self.bushes = bush_positions
+
     def get_building_at_player(self, player):
         """
         Check if player is at any building entrance.
@@ -154,6 +181,12 @@ class World:
                 #     Rect(pixel_x, pixel_y, TILE_SIZE, TILE_SIZE),
                 #     (0, 0, 0, 50)  # Semi-transparent black
                 # )
+
+        # Draw bushes (decorative elements on grass)
+        for bush_x, bush_y in self.bushes:
+            pixel_x = bush_x * TILE_SIZE
+            pixel_y = bush_y * TILE_SIZE + Y_OFFSET
+            screen.blit('bush', (pixel_x, pixel_y))
 
         # Draw buildings
         for building in self.buildings:
