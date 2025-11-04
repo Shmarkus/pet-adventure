@@ -37,6 +37,9 @@ class Game:
         self.food_count = STARTING_FOOD
         self.toy_count = STARTING_TOYS
 
+        # Toy quality system - list storing happiness value of each toy
+        self.toys = [2] * STARTING_TOYS  # Start with basic toys (2 happiness each)
+
         # Quest items
         self.book_count = 0
         self.coffee_count = 0

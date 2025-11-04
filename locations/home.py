@@ -49,7 +49,7 @@ class Home(Building):
 
         menu.add_option("Feed dog", feed_dog)
 
-        # Play with dog option (happiness gained = number of toys)
+        # Play with dog option (uses one toy from inventory)
         def play_with_dog():
             current_time = time.time()
             time_since_play = current_time - self.last_play_time
@@ -59,11 +59,14 @@ class Home(Building):
                 game.show_message(f"Dog is resting! Wait {remaining}s")
                 return
 
-            if game.toy_count > 0:
-                happiness_gain = game.toy_count
-                game.happiness.change(happiness_gain)
+            if game.toy_count > 0 and len(game.toys) > 0:
+                # Use the best toy (highest happiness value)
+                toy_happiness = max(game.toys)
+                game.toys.remove(toy_happiness)
+                game.toy_count -= 1
+                game.happiness.change(toy_happiness)
                 self.last_play_time = current_time
-                game.show_message(f"Dog played with {game.toy_count} toys! +{happiness_gain} happiness")
+                game.show_message(f"Dog played with toy! +{toy_happiness} happiness")
             else:
                 game.show_message("No toys! Go buy some.")
 

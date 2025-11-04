@@ -78,8 +78,10 @@ class ChoreHouse(Building):
                 else:
                     game.show_message("Need food from the food store!")
             elif quest_type == "toy":
-                if game.toy_count > 0:
+                if game.toy_count > 0 and len(game.toys) > 0:
                     game.toy_count -= 1
+                    # Remove the cheapest toy for quest (they keep the best toys)
+                    game.toys.remove(min(game.toys))
                     game.money += CHORE_PAY
                     self.last_chore_time = current_time
                     self.current_quest = self._generate_quest()

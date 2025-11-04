@@ -24,18 +24,38 @@ class ToyStore(Building):
         """Enter toy store - show menu"""
         menu = Menu("TOY STORE")
 
-        def buy_toy():
-            if game.money >= TOY_PRICE:
+        def buy_toy(price, happiness_value, name):
+            """Helper function to buy a toy with specific quality"""
+            if game.money >= price:
                 if game.toy_count < MAX_TOYS:
-                    game.money -= TOY_PRICE
+                    game.money -= price
                     game.toy_count += 1
-                    game.show_message(f"Bought toy for ${TOY_PRICE}!")
+                    game.toys.append(happiness_value)
+                    game.show_message(f"Bought {name} for ${price}! (+{happiness_value} happiness)")
                 else:
                     game.show_message("Inventory full!")
             else:
-                game.show_message(f"Need ${TOY_PRICE}!")
+                game.show_message(f"Need ${price}!")
 
-        menu.add_option(f"Buy toy (${TOY_PRICE})", buy_toy)
+        # Basic toy - cheap but low happiness
+        menu.add_option(f"Basic toy - ${TOY_BASIC_PRICE} (+1)",
+                       lambda: buy_toy(TOY_BASIC_PRICE, 1, "basic toy"))
+
+        # Good toy - balanced
+        menu.add_option(f"Good toy - ${TOY_GOOD_PRICE} (+2)",
+                       lambda: buy_toy(TOY_GOOD_PRICE, 2, "good toy"))
+
+        # Great toy - higher value
+        menu.add_option(f"Great toy - ${TOY_GREAT_PRICE} (+3)",
+                       lambda: buy_toy(TOY_GREAT_PRICE, 3, "great toy"))
+
+        # Amazing toy - very good
+        menu.add_option(f"Amazing toy - ${TOY_AMAZING_PRICE} (+4)",
+                       lambda: buy_toy(TOY_AMAZING_PRICE, 4, "amazing toy"))
+
+        # Premium toy - best value
+        menu.add_option(f"Premium toy - ${TOY_PREMIUM_PRICE} (+5)",
+                       lambda: buy_toy(TOY_PREMIUM_PRICE, 5, "premium toy"))
 
         menu.show()
         game.current_menu = menu

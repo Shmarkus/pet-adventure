@@ -53,7 +53,13 @@ HAPPINESS_DECAY = 3.0            # Seconds per -1 happiness
 # Prices
 FOOD_PRICE = 10
 FOOD_JUMBO_PRICE = 30            # Jumbo pack: 5 food for price of 3
-TOY_PRICE = 20
+
+# Toy types with different quality levels
+TOY_BASIC_PRICE = 15             # Basic toy: +1 happiness
+TOY_GOOD_PRICE = 25              # Good toy: +2 happiness
+TOY_GREAT_PRICE = 40             # Great toy: +3 happiness
+TOY_AMAZING_PRICE = 60           # Amazing toy: +4 happiness
+TOY_PREMIUM_PRICE = 90           # Premium toy: +5 happiness
 
 # Effects
 FOOD_RESTORE = 30
