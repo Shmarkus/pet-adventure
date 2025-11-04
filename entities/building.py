@@ -87,7 +87,12 @@ class Building:
         """
         # Draw building - use sprite if provided, otherwise use colored square
         if self.sprite:
-            # Draw sprite
+            # Draw grass background behind sprite for natural blending
+            screen.draw.filled_rect(
+                Rect(self.pixel_x, self.pixel_y + Y_OFFSET, TILE_SIZE, TILE_SIZE),
+                COLOR_GRASS
+            )
+            # Draw sprite on top of grass
             screen.blit(self.sprite, (self.pixel_x, self.pixel_y + Y_OFFSET))
         else:
             # Draw building as a colored square
